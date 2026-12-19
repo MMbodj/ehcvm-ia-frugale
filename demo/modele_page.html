@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'enquêteur IA</title>
+<meta name="claude:search" content="Démonstration interactive d'un questionnaire adaptatif : une petite IA choisit, question après question, celle qui renseigne le plus sur la pauvreté d'un ménage, et affiche sa probabilité en direct. On choisit la région et le milieu, puis on répond aux questions avec des boutons. Ressemble à un jeu de devinettes de type Akinator, appliqué à une enquête ménage.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#eef6f1);--soft:light-dark(#5a5f6b,#a9b8af);--line:light-dark(#e3e6ea,#1f3328);--mist:light-dark(#eafaf2,#0f2419);--sig:#00a862;--warn:light-dark(#c2410c,#fb923c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;margin:0}
+button,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:1240px;margin:0 auto;padding:28px 20px 8px}
+header h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
+header p{color:var(--soft);margin:8px 0 0;max-width:70ch}
+</style>
+<header>
+<h1>L'enquêteur IA</h1>
+<p>À chaque réponse, une petite IA met à jour la probabilité que le ménage soit pauvre et choisit la question qui lui apprendra le plus. Elle s'arrête dès qu'elle est sûre à 90 %.</p>
+</header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:16px 20px 32px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);border-radius:16px;padding:22px}
+.etape{font-size:14px;color:var(--soft)}
+#question h2{font-size:clamp(24px,3.2vw,32px);line-height:1.15;margin:6px 0 18px}
+.choix{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.choix button{min-height:52px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);text-align:left;cursor:pointer}
+.choix button:hover,.choix button:focus-visible{border-color:var(--sig);outline:2px solid var(--sig);outline-offset:1px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.actions button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--mist);cursor:pointer}
+select{min-height:48px;width:100%;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px;margin-bottom:14px}
+</style>
+<main>
+<section class="panel" id="question" aria-live="polite"></section>
+
+<style>
+#jauge{background:var(--mist);border:0}
+#jauge .num{font-size:clamp(56px,9vw,96px);line-height:1}
+#jauge .lab{color:var(--soft)}
+.barre{height:16px;border-radius:8px;background:light-dark(#d6efe2,#173326);overflow:hidden;margin:14px 0 6px;position:relative}
+.barre i{display:block;height:100%;background:var(--sig);transition:width .4s}
+.barre b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.5}
+.statut{font-weight:600;margin-top:10px}
+#pourquoi{margin-top:22px}
+#pourquoi h3{font-size:15px;margin:0 0 8px}
+.gain{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.gain span:last-child{height:10px;border-radius:5px;background:var(--sig);justify-self:start}
+#historique{grid-column:1/-1}
+#historique ol{margin:8px 0 0;padding-left:22px;columns:2 320px}
+#historique li{margin:2px 0;color:var(--soft)}
+#historique li b{color:var(--ink);font-weight:600}
+.note{grid-column:1/-1;font-size:13px;color:var(--soft)}
+</style>
+<section class="panel" id="jauge">
+<div class="lab">Probabilité que le ménage soit pauvre</div>
+<div class="num" id="proba">–</div>
+<div class="barre"><i id="barre" style="width:0"></i><b style="left:10%"></b><b style="left:90%"></b></div>
+<div class="statut" id="statut"></div>
+<div id="pourquoi"></div>
+</section>
+<section class="panel" id="historique"><strong>Réponses données</strong><ol id="liste"></ol></section>
+<p class="note">Modèle entraîné sur l'EHCVM 2021/22 (ANSD) : un « devin » (réseau de neurones) prédit les réponses encore inconnues, un « juge » (régression logistique) estime la probabilité de pauvreté. Démonstration pédagogique, pas une mesure officielle. Tout tourne dans le navigateur, hors ligne.</p>
+</main>
+
+<script>
+const MODELE = __MODELE__;
+const REGIONS = ["Dakar","Ziguinchor","Diourbel","Saint-Louis","Tambacounda","Kaolack","Thiès","Louga","Fatick","Kolda","Matam","Kaffrine","Kédougou","Sédhiou"];
+{
+  const Q = MODELE.questions, nq = Q.length, SEUIL = MODELE.seuil;
+  const $ = id => document.getElementById(id);
+  let etat = {region: null, milieu: null, rep: Array(nq).fill(0), obs: Array(nq).fill(0), ordre: [], continuer: false};
+
+  function entree(rep, obs) {
+    const x = [];
+    Q.forEach((q, j) => { q.reponses.forEach((_, a) => x.push(obs[j] && rep[j] === a ? 1 : 0)); x.push(obs[j]); });
+    REGIONS.forEach((_, r) => x.push(r + 1 === etat.region ? 1 : 0));
+    [1, 2].forEach(m => x.push(m === etat.milieu ? 1 : 0));
+    return x;
+  }
+  function propager(m, x) {
+    let h = x;
+    m.W.forEach((W, l) => {
+      const out = m.b[l].map((bk, k) => h.reduce((s, v, i) => v ? s + v * W[i][k] : s, bk));
+      h = l < m.W.length - 1 ? out.map(v => Math.max(v, 0)) : out.map(v => 1 / (1 + Math.exp(-v)));
+    });
+    return h;
+  }
+  const H = p => { p = Math.min(Math.max(p, 1e-9), 1 - 1e-9); return -(p * Math.log2(p) + (1 - p) * Math.log2(1 - p)); };
+
+  function analyser() {
+    const x = entree(etat.rep, etat.obs);
+    const p = propager(MODELE.juge, x)[0], devin = propager(MODELE.devin, x);
+    const gains = [];
+    let d = 0;
+    Q.forEach((q, j) => {
+      const k = q.reponses.length;
+      if (!etat.obs[j]) {
+        const pa = devin.slice(d, d + k), s = pa.reduce((a, b) => a + b, 0);
+        let g = H(p);
+        for (let a = 0; a < k; a++) {
+          const r = etat.rep.slice(), o = etat.obs.slice(); r[j] = a; o[j] = 1;
+          g -= pa[a] / s * H(propager(MODELE.juge, entree(r, o))[0]);
+        }
+        gains.push({j, g});
+      }
+      d += k;
+    });
+    gains.sort((a, b) => b.g - a.g);
+    return {p, gains};
+  }
+
+  function afficher() {
+    const zone = $("question");
+    if (!etat.region || !etat.milieu) {
+      zone.innerHTML = `<div class="etape">Avant de commencer</div><h2>Où vit le ménage ?</h2>
+        <select id="region" aria-label="Région"><option value="">Choisir la région</option>${REGIONS.map((r, i) => `<option value="${i + 1}">${r}</option>`).join("")}</select>
+        <div class="choix">${["Urbain", "Rural"].map((m, i) => `<button data-milieu="${i + 1}">${m}</button>`).join("")}</div>`;
+      if (etat.region) $("region").value = etat.region;
+      $("region").onchange = e => { etat.region = +e.target.value || null; afficher(); };
+      zone.querySelectorAll("[data-milieu]").forEach(b => b.onclick = () => {
+        if (!etat.region) { $("region").focus(); return; }
+        etat.milieu = +b.dataset.milieu; afficher();
+      });
+      $("proba").textContent = "–"; $("barre").style.width = "0"; $("statut").textContent = ""; $("pourquoi").innerHTML = "";
+      $("liste").innerHTML = "";
+      return;
+    }
+    const {p, gains} = analyser();
+    const sur = Math.max(p, 1 - p) >= SEUIL, n = etat.ordre.length;
+    $("proba").textContent = Math.round(100 * p) + " %";
+    $("barre").style.width = (100 * p) + "%";
+    $("statut").textContent = sur ? (p >= .5 ? "Sûr à 90 % : ménage probablement pauvre" : "Sûr à 90 % : ménage probablement non pauvre")
+      : `Pas encore assez sûr · ${n ? n + " question" + (n > 1 ? "s posées" : " posée") : "aucune question posée"}`;
+    const top = gains.slice(0, 3), max = top.length ? top[0].g : 1;
+    $("pourquoi").innerHTML = top.length ? `<h3>${sur && !etat.continuer ? "Si l'on continuait : questions les plus informatives" : "Pourquoi cette question ? Information attendue"}</h3>${top.map(t =>
+      `<div class="gain"><span>${Q[t.j].texte}</span><span style="width:${Math.max(6, 90 * t.g / max)}px"></span></div>`).join("")}` : "";
+    $("liste").innerHTML = `<li>Contexte : <b>${REGIONS[etat.region - 1]}, ${etat.milieu === 1 ? "urbain" : "rural"}</b></li>` +
+      etat.ordre.map(j => `<li>${Q[j].texte} <b>${Q[j].reponses[etat.rep[j]]}</b></li>`).join("");
+
+    const actions = `<div class="actions"><button id="reset">Nouveau ménage</button>${n ? '<button id="retour">Annuler la dernière réponse</button>' : ""}</div>`;
+    if ((sur && !etat.continuer) || !gains.length) {
+      zone.innerHTML = `<div class="etape">${n} question${n > 1 ? "s" : ""} posée${n > 1 ? "s" : ""}, sur ${nq} possibles</div>
+        <h2>${p >= .5 ? "Ce ménage est probablement pauvre." : "Ce ménage est probablement non pauvre."}</h2>
+        <p>L'IA a atteint 90 % de certitude et arrête l'entretien.</p>
+        <div class="actions">${gains.length ? '<button id="suite">Continuer quand même</button>' : ""}</div>${actions}`;
+      if ($("suite")) $("suite").onclick = () => { etat.continuer = true; afficher(); };
+    } else {
+      const q = Q[gains[0].j];
+      zone.innerHTML = `<div class="etape">Question ${n + 1}, choisie parmi ${gains.length}</div><h2>${q.texte}</h2>
+        <div class="choix">${q.reponses.map((r, a) => `<button data-a="${a}">${r}</button>`).join("")}</div>${actions}`;
+      zone.querySelectorAll("[data-a]").forEach(b => b.onclick = () => {
+        const j = gains[0].j; etat.rep[j] = +b.dataset.a; etat.obs[j] = 1; etat.ordre.push(j); afficher();
+      });
+    }
+    $("reset").onclick = () => { etat = {region: null, milieu: null, rep: Array(nq).fill(0), obs: Array(nq).fill(0), ordre: [], continuer: false}; afficher(); };
+    if ($("retour")) $("retour").onclick = () => { const j = etat.ordre.pop(); etat.obs[j] = 0; etat.continuer = false; afficher(); };
+    sauver();
+  }
+  function sauver() { window.claude?.hot?.snapshot?.(() => etat); }
+  function demarrer(d) { if (d && d.rep && d.rep.length === nq) etat = d; afficher(); }
+  window.claude?.hot?.ready ? window.claude.hot.ready(demarrer) : demarrer(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

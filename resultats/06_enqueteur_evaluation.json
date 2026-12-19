@@ -1,0 +1,99 @@
+{
+ "courbe": [
+  {
+   "k": 0,
+   "auc_adaptatif": 0.7458400501379918,
+   "auc_ordre_fixe": 0.7458400501379918
+  },
+  {
+   "k": 1,
+   "auc_adaptatif": 0.7733666817784094,
+   "auc_ordre_fixe": 0.7733666817784094
+  },
+  {
+   "k": 2,
+   "auc_adaptatif": 0.8001752829140969,
+   "auc_ordre_fixe": 0.805656440297993
+  },
+  {
+   "k": 3,
+   "auc_adaptatif": 0.8245959060804895,
+   "auc_ordre_fixe": 0.8284165826556528
+  },
+  {
+   "k": 4,
+   "auc_adaptatif": 0.8338513066059917,
+   "auc_ordre_fixe": 0.8414002495772201
+  },
+  {
+   "k": 5,
+   "auc_adaptatif": 0.8428810139943184,
+   "auc_ordre_fixe": 0.8466097176635752
+  },
+  {
+   "k": 6,
+   "auc_adaptatif": 0.8482248871823068,
+   "auc_ordre_fixe": 0.854407059021098
+  },
+  {
+   "k": 7,
+   "auc_adaptatif": 0.8530629809206096,
+   "auc_ordre_fixe": 0.861420349882729
+  },
+  {
+   "k": 8,
+   "auc_adaptatif": 0.8570050562858027,
+   "auc_ordre_fixe": 0.8634580096167115
+  },
+  {
+   "k": 9,
+   "auc_adaptatif": 0.8617923902132338,
+   "auc_ordre_fixe": 0.8688400113845041
+  },
+  {
+   "k": 10,
+   "auc_adaptatif": 0.864015387952424,
+   "auc_ordre_fixe": 0.8729069132286859
+  },
+  {
+   "k": 11,
+   "auc_adaptatif": 0.8663413239406856,
+   "auc_ordre_fixe": 0.8746085429280025
+  },
+  {
+   "k": 12,
+   "auc_adaptatif": 0.8699803454550459,
+   "auc_ordre_fixe": 0.8764292366407678
+  },
+  {
+   "k": 13,
+   "auc_adaptatif": 0.8701868654509944,
+   "auc_ordre_fixe": 0.8764676324647549
+  },
+  {
+   "k": 14,
+   "auc_adaptatif": 0.8705702234414234,
+   "auc_ordre_fixe": 0.8764329649454736
+  },
+  {
+   "k": 15,
+   "auc_adaptatif": 0.8721940903233516,
+   "auc_ordre_fixe": 0.877589967504341
+  }
+ ],
+ "resume": {
+  "n_questions_moyen": 9.701146919126742,
+  "n_questions_moyen_fixe": 10.539440335104056,
+  "part_arret_avant_5": 0.3109286831364534,
+  "part_jamais_sur": 0.44621665473675715,
+  "part_arret_avant_5_fixe": 0.2462736272088248,
+  "auc_arret_anticipe": 0.8675053385114595,
+  "auc_arret_anticipe_fixe": 0.8730269299449704,
+  "exactitude_arret_anticipe": 0.7718688384084053,
+  "exactitude_arret_anticipe_fixe": 0.7979704159576728,
+  "auc_10_fixe": 0.8729069132286859,
+  "auc_10_adaptatif": 0.864015387952424,
+  "n_parametres": 14950,
+  "seuil": 0.9
+ }
+}

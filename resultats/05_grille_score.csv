@@ -1,0 +1,53 @@
+question,reponse,points
+Combien de personnes vivent dans le ménage ?,1 personnes,0
+Combien de personnes vivent dans le ménage ?,2 personnes,17
+Combien de personnes vivent dans le ménage ?,3 personnes,27
+Combien de personnes vivent dans le ménage ?,4 personnes,35
+Combien de personnes vivent dans le ménage ?,5 personnes,40
+Combien de personnes vivent dans le ménage ?,6 personnes,45
+Combien de personnes vivent dans le ménage ?,8 personnes,52
+Combien de personnes vivent dans le ménage ?,10 personnes,57
+Combien de personnes vivent dans le ménage ?,12 personnes,62
+Combien de personnes vivent dans le ménage ?,15 personnes,67
+Combien de personnes vivent dans le ménage ?,20 personnes,75
+Le ménage possède-t-il un ventilateur ?,Non,0
+Le ménage possède-t-il un ventilateur ?,Oui,-8
+Quel est le matériau principal du sol ?,Ciment,0
+Quel est le matériau principal du sol ?,Carreaux,-7
+Quel est le matériau principal du sol ?,Terre battue ou sable,4
+Quel est le matériau principal du sol ?,Autre,1
+Le ménage possède-t-il une télévision ?,Non,0
+Le ménage possède-t-il une télévision ?,Oui,-6
+Le ménage possède-t-il une voiture ?,Non,0
+Le ménage possède-t-il une voiture ?,Oui,-21
+Quel est le matériau principal du toit ?,Dalle en ciment,0
+Quel est le matériau principal du toit ?,Tuiles,6
+Quel est le matériau principal du toit ?,Tôles,5
+Quel est le matériau principal du toit ?,Paille,12
+Quel est le matériau principal du toit ?,"Autre (banco, chaume, nattes)",7
+Le ménage possède-t-il une bouteille de gaz ?,Non,0
+Le ménage possède-t-il une bouteille de gaz ?,Oui,-6
+Quel est le statut d'occupation du logement ?,Propriétaire avec titre,0
+Quel est le statut d'occupation du logement ?,Propriétaire sans titre,4
+Quel est le statut d'occupation du logement ?,Locataire,11
+Quel est le statut d'occupation du logement ?,Autre (logé gratuitement…),6
+Le ménage possède-t-il un réfrigérateur ?,Non,0
+Le ménage possède-t-il un réfrigérateur ?,Oui,-8
+Le ménage possède-t-il un congélateur ?,Non,0
+Le ménage possède-t-il un congélateur ?,Oui,-9
+Région (connue),Dakar,0
+Région (connue),Ziguinchor,8
+Région (connue),Diourbel,4
+Région (connue),Saint-Louis,2
+Région (connue),Tambacounda,1
+Région (connue),Kaolack,6
+Région (connue),Thiès,4
+Région (connue),Louga,3
+Région (connue),Fatick,5
+Région (connue),Kolda,2
+Région (connue),Matam,-2
+Région (connue),Kaffrine,1
+Région (connue),Kédougou,8
+Région (connue),Sédhiou,6
+Milieu (connu),Urbain,0
+Milieu (connu),Rural,-2
