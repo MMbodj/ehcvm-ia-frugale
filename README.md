@@ -1,6 +1,6 @@
 # Mesurer la pauvreté avec 10 questions
 
-**Atelier IndabaX Sénégal 2026** · IA et modélisation statistique : combler le *gap* de données pour de meilleures décisions de politiques publiques.
+**Atelier IndabaX Sénégal 2026** · Mamadou Mbodj · IA et modélisation statistique : combler le *gap* de données pour de meilleures décisions de politiques publiques.
 Thème de la conférence : *L'IA frugale pour la souveraineté technologique de l'Afrique*.
 
 L'EHCVM mesure la pauvreté avec précision, mais elle est longue, coûteuse et rare. Entre deux éditions, les décideurs manquent de chiffres à jour.
@@ -13,6 +13,10 @@ Tout tourne en environ une minute sur un ordinateur portable : pas de GPU, pas d
 
 ## Lancer
 
+[![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MMbodj/ehcvm-ia-frugale/blob/main/lancer_dans_colab.ipynb)
+&nbsp; **Démo en ligne :** https://mmbodj.github.io/ehcvm-ia-frugale/demo/enqueteur_ia.html
+
+En local :
 ```bash
 pip install -r requirements.txt
 python run_pipeline.py                 # tout le pipeline (~1 min)
@@ -21,7 +25,7 @@ python run_pipeline.py --etapes 4 5    # seulement certaines étapes
 
 Sur Google Colab :
 ```
-!git clone https://github.com/VOTRE-COMPTE/ehcvm-ia-frugale.git
+!git clone https://github.com/MMbodj/ehcvm-ia-frugale.git
 %cd ehcvm-ia-frugale
 !python run_pipeline.py
 ```
@@ -55,7 +59,7 @@ Choisissez une région et un milieu, puis répondez. À chaque étape, l'IA affi
 ## Données
 
 `data/brut/ehcvm2_hh.dta` (7 120 ménages) et `data/brut/ehcvm2_ind.dta` (63 530 individus) : EHCVM 2021/22, ANSD.
-**Ces fichiers sont partagés pour l'atelier avec autorisation. Ne les rediffusez pas.** Si le dépôt est public, retirez-les et partagez-les à part.
+Ces fichiers sont partagés publiquement avec autorisation, pour cet atelier. Citez la source (ANSD, EHCVM 2021/22) en cas de réutilisation.
 
 ## À savoir pour bien lire les résultats
 
